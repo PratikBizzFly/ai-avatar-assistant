@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Avatar Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PixiJS and Live2D scripts -->
+    <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+    <!-- Use cubism4.min.js for pixi-live2d-display to support Cubism 4 Models -->
+    <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display/dist/cubism4.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Side: Avatar Panel -->
+        <div class="avatar-section">
+            <canvas id="canvas"></canvas>
+            <div id="status-indicator">Idle</div>
+        </div>
+        
+        <!-- Right Side: Chat and Controls -->
+        <div class="chat-section">
+            <div class="header">
+                <h2>AI Assistant</h2>
+                <select id="mode-select">
+                    <option value="friendly">Friendly</option>
+                    <option value="tutor">Tutor</option>
+                    <option value="professional">Professional</option>
+                </select>
+            </div>
+            
+            <div class="messages" id="chat-messages">
+                <div class="message ai-message">Hello! I am your AI assistant. How can I help you today?</div>
+            </div>
+            
+            <!-- Input Controls -->
+            <div class="controls-wrapper">
+                <div class="controls">
+                    <button id="mic-btn" class="icon-btn" title="Toggle Microphone">
+                        🎤
+                    </button>
+                    <input type="text" id="chat-input" placeholder="Type your message or speak...">
+                    <button id="send-btn" class="icon-btn" title="Send text">
+                        ➤
+                    </button>
+                </div>
+                <div class="voice-status" id="voice-status">Microphone ready.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic Scripts -->
+    <script src="avatar.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
